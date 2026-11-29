@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — Catherine T. Pham</title>
+<meta name="description" content="Contact Catherine T. Pham.">
+<meta property="og:title" content="Contact — Catherine T. Pham">
+<meta property="og:description" content="Contact Catherine T. Pham.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a><header class="site-header">
+<nav class="wrap nav" aria-label="Main">
+<a class="brand" href="index.html" aria-label="Catherine T. Pham, home">CTP</a>
+<div class="nav-links">
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="talks.html">Talks</a>
+<a href="teaching.html">Teaching</a>
+<a href="about.html">About</a>
+<a href="contact.html" aria-current="page">Contact</a>
+</div>
+<a class="nav-cv" href="Pham_CV.pdf"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>CV</a>
+</nav>
+</header>
+<main id="main"><section class="narrow intro">
+<p class="eyebrow">Contact</p>
+<h1>Get in touch</h1>
+<p>I welcome conversations about research collaboration, faculty positions, and student research opportunities. To request slides or posters, choose “Request materials” and tell me which presentation or lecture you’re interested in.</p>
+</section>
+<section class="narrow contact">
+<form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+<input type="hidden" name="_subject" value="Website message">
+<label class="hp" aria-hidden="true">Leave blank<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+<div class="two">
+<label><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
+<label><span>Email</span><input type="email" name="email" required autocomplete="email"></label>
+</div>
+<label><span>Affiliation</span><input type="text" name="affiliation" autocomplete="organization"></label>
+<label><span>Reason</span>
+<select name="reason" id="reason">
+<option>General question</option>
+<option>Research collaboration</option>
+<option>Faculty search / job inquiry</option>
+<option>Request materials (slides, poster, or lecture)</option>
+<option>Prospective student</option>
+</select></label>
+<label><span>Presentation or lecture (if requesting materials)</span><input type="text" name="item" id="item" placeholder="e.g., STAR poster, Academy of Aphasia 2026"></label>
+<label><span>Message</span><textarea name="message" rows="5" required></textarea></label>
+<button class="btn btn-primary" type="submit" style="align-self:flex-start">Send message <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+<p id="form-status" class="note" role="status" aria-live="polite"></p>
+</form>
+<div class="thanks" id="thanks" hidden style="flex:999 1 460px">
+<h2 style="font-size:24px">Thank you — message sent.</h2>
+<p>I’ll get back to you soon. Requests for materials are usually answered within a few days.</p>
+<a class="btn btn-outline" href="contact.html">Send another</a>
+</div>
+<aside>
+<p class="h">Find me online</p>
+<a href="https://scholar.google.com/citations?user=-gKuxYsAAAAJ&amp;hl=en">Google Scholar</a>
+<a href="https://orcid.org/0000-0003-3228-627X">ORCID</a>
+<a href="https://www.linkedin.com/in/catherine-pham-04b386322/">LinkedIn</a>
+<p class="addr">Speech, Language, and Hearing Sciences<br>Purdue University<br>West Lafayette, Indiana</p>
+</aside>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="foot-cols">
+<div class="foot-id">
+<p class="foot-name">Catherine T. Pham, PhD</p>
+<p>Language scientist · Postdoctoral Researcher, Purdue University</p>
+<a class="foot-cta" href="contact.html">Get in touch →</a>
+</div>
+<div class="foot-list"><p class="foot-h">Pages</p>
+<a href="index.html">Home</a>
+<a href="research.html">Research</a>
+<a href="publications.html">Publications</a>
+<a href="talks.html">Talks</a>
+<a href="teaching.html">Teaching</a>
+<a href="about.html">About</a>
+<a href="contact.html">Contact</a>
+</div>
+<div class="foot-list"><p class="foot-h">Links</p>
+<a href="Pham_CV.pdf">Download CV</a>
+<a href="https://scholar.google.com/citations?user=-gKuxYsAAAAJ&amp;hl=en">Google Scholar</a>
+<a href="https://orcid.org/0000-0003-3228-627X">ORCID</a>
+<a href="https://www.linkedin.com/in/catherine-pham-04b386322/">LinkedIn</a>
+</div>
+</div>
+<p class="foot-copy">© 2026 Catherine T. Pham. CV last updated November 2026.</p>
+</div>
+</footer>
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  if (q.get('reason') === 'materials') {
+    document.getElementById('reason').value = 'Request materials (slides, poster, or lecture)';
+  }
+  if (q.get('item')) { document.getElementById('item').value = q.get('item'); }
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (!r.ok) { throw new Error('failed'); }
+        form.hidden = true;
+        document.getElementById('thanks').hidden = false;
+      })
+      .catch(function () {
+        status.textContent = 'Sorry, the message could not be sent. Please try again in a moment.';
+      });
+  });
+})();
+</script>
+</body>
+</html>
